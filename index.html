@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTracker - Real-Time Cryptocurrency Prices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">₿</span>
+                    <h1>CryptoTracker</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search cryptocurrency..." class="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn-icon" id="refreshBtn" title="Refresh">🔄</button>
+                    <button class="btn-icon" id="themeToggle" title="Toggle Theme">🌙</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Market Overview -->
+        <section class="market-overview">
+            <div class="overview-card">
+                <div class="overview-label">Market Cap</div>
+                <div class="overview-value" id="totalMarketCap">$0</div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-label">24h Volume</div>
+                <div class="overview-value" id="total24hVolume">$0</div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-label">BTC Dominance</div>
+                <div class="overview-value" id="btcDominance">0%</div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-label">Active Cryptos</div>
+                <div class="overview-value" id="activeCryptos">0</div>
+            </div>
+        </section>
+
+        <!-- Sort & Filter -->
+        <section class="controls">
+            <div class="sort-container">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="market_cap">Market Cap</option>
+                    <option value="price">Price</option>
+                    <option value="change">24h Change</option>
+                    <option value="volume">Volume</option>
+                </select>
+            </div>
+            <div class="currency-switcher">
+                <button class="currency-btn active" data-currency="usd">USD</button>
+                <button class="currency-btn" data-currency="eur">EUR</button>
+                <button class="currency-btn" data-currency="inr">INR</button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading crypto data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">⚠️</span>
+            <p id="errorText">Failed to load data</p>
+            <button class="btn-retry" id="retryBtn">Retry</button>
+        </div>
+
+        <!-- Crypto Grid -->
+        <main class="crypto-grid" id="cryptoGrid">
+            <!-- Crypto cards will be inserted here -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data provided by CoinGecko API | Updates every 30 seconds</p>
+            <p>&copy; 2024 CryptoTracker. Real-time cryptocurrency prices.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
